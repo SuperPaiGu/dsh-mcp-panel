@@ -1,6 +1,6 @@
 # dsh-mcp-panel
 
-给 DeepSeek Harness（DSH）加一个 **MCP 管理面板**：在 Web GUI 的 **设置 → 插件** 里新增一个 **MCP** 标签页，查看已安装 MCP 服务器的运行状态、工具数量，并一键启用或停用。
+给 DeepSeek Harness（DSH）加一个 **MCP 管理面板**：在 Web GUI 的 **设置 → 插件**（DSH 0.3.0 起为**插件页**）里新增一个 **MCP** 标签页，查看已安装 MCP 服务器的运行状态、工具数量，并一键启用或停用。
 
 ## 预览
 
@@ -12,6 +12,7 @@
 - 显示每个 MCP 服务器：服务器名、传输类型、启动命令 / URL、运行状态（运行中 / 已停止 / 加载失败）、已同步工具数
 - 一键「停用 / 启用」：停用断开 MCP 进程并注销全部工具；启用重新拉起进程、连接并同步工具
 - 每 3 秒自动刷新状态，支持手动刷新
+- 兼容 DSH 0.2.x（`settings.plugins.tab` 槽、`tools.schemas()`）与 DSH 0.3.0+（`plugins.tab` 槽、`tools.getAll()`）
 
 ## 怎么安装（手动安装）
 
@@ -21,15 +22,15 @@
 
 ### 两步装好
 
-**第 1 步**：到本仓库的 Release 页面下载 `dsh-mcp-panel-0.1.2.tgz`，然后在终端执行：
+**第 1 步**：到本仓库的 Release 页面下载 `dsh-mcp-panel-0.1.3.tgz`，然后在终端执行：
 
 ```sh
-dsh plugin --profile web add ./dsh-mcp-panel-0.1.2.tgz
+dsh plugin --profile web add ./dsh-mcp-panel-0.1.3.tgz
 ```
 
 **第 2 步**：重启 DSH Web 服务（先停止当前的 `dsh web`，再重新启动）。
 
-打开 **设置 → 插件 → MCP** 即可使用。安装后，在 **设置 → 插件 → 插件列表** 中会显示为 **`mcp-panel`**。
+打开 **设置 → 插件 → MCP**（DSH 0.3.0 起为 **插件页 → MCP**）即可使用。安装后，在 **设置 → 插件 → 插件列表** 中会显示为 **`mcp-panel`**。
 
 ### 从 GitHub 直接安装（不下载文件）
 
@@ -68,7 +69,7 @@ dsh plugin --profile web add github:SuperPaiGu/dsh-mcp-panel
 
 **验收**：退出码 0，输出含 `+ dsh-mcp-panel`。
 
-（如需固定版本：从 Release 下载 `dsh-mcp-panel-0.1.2.tgz`，用 `dsh plugin --profile web add ./dsh-mcp-panel-0.1.2.tgz`。）
+（如需固定版本：从 Release 下载 `dsh-mcp-panel-0.1.3.tgz`，用 `dsh plugin --profile web add ./dsh-mcp-panel-0.1.3.tgz`。）
 
 ### 2. 重启 DSH Web 服务
 
@@ -80,7 +81,7 @@ dsh plugin --profile web add github:SuperPaiGu/dsh-mcp-panel
 
 - [ ] 第 1 步退出码 0
 - [ ] `dsh --profile web --dump-config` 含 `mcp-panel` 层
-- [ ] 重启后 设置 → 插件 → MCP 标签页可见
+- [ ] 重启后 设置 → 插件 / 插件页 → MCP 标签页可见
 
 ## 目录结构
 

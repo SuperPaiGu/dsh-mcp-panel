@@ -80,7 +80,11 @@ function describeEntry(entry, tools) {
   if (serverName && tools) {
     try {
       const prefix = 'mcp__' + serverName + '__'
-      for (const schema of tools.schemas()) {
+      // DSH 0.3.0 dropped `tools.schemas()` in favor of the root-registry
+      // `tools.getAll()`; DSH 0.2.x only has `schemas()`. Feature-detect both so
+      // the tool count survives either release.
+      const list = typeof tools.getAll === 'function' ? tools.getAll() : tools.schemas()
+      for (const schema of list) {
         if (typeof schema.name === 'string' && schema.name.startsWith(prefix)) toolCount += 1
       }
     } catch {

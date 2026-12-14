@@ -1,7 +1,7 @@
 {
   "name": "dsh-mcp-panel",
-  "version": "0.1.2",
-  "description": "DSH MCP 管理面板：在设置-插件中新增 MCP 标签页，查看已安装 MCP 服务器的状态并一键启用/停用",
+  "version": "0.1.3",
+  "description": "DSH MCP 管理面板：在设置-插件/插件页中新增 MCP 标签页，查看已安装 MCP 服务器的状态并一键启用/停用",
   "type": "module",
   "main": "index.js",
   "exports": {

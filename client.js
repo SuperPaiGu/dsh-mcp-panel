@@ -162,10 +162,17 @@ window.__ModuleLoader__.load({
         document.head.append(style)
         ctx.effect(() => () => style.remove(), 'mcp-panel: styles')
 
-        ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register(
-          { name: 'settings.plugins.tab', id: 'mcp', order: 20, label: 'MCP' },
-          createMcpPanel(ctx),
-        ))
+        // DSH 0.3.0 replaced `settings.plugins.tab` with the Plugins-page
+        // `plugins.tab` slot; DSH 0.2.x still declares the old one. `slots.inject`
+        // waits for a declaration, so registering both is a no-op for the name
+        // a given DSH version never declares.
+        const Panel = createMcpPanel(ctx)
+        for (const slot of ['plugins.tab', 'settings.plugins.tab']) {
+          ctx.slots.inject(slot, () => ctx.slots.register(
+            { name: slot, id: 'mcp', order: 20, label: 'MCP' },
+            Panel,
+          ))
+        }
       },
     }
   },
